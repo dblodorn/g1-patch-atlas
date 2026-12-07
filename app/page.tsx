@@ -1,7 +1,6 @@
 import { Note, Small } from "@dblodorn/sound-ui";
 import Atlas from "@/components/Atlas";
 import Header from "@/components/Header";
-import { CHECKED } from "@/lib/resources";
 
 const H2 = "m-0 text-label font-normal tracking-(--sound-tracking-label)";
 
@@ -29,11 +28,6 @@ export default function Page() {
           </div>
         ))}
       </section>
-
-      <footer className="flex flex-wrap items-baseline justify-between gap-x-8 gap-y-3 border-t border-foreground pt-3.5">
-        <Note>Compiled from web research. Counts come from the sources or their directory listings. G2 (.pch2) material is out of scope except where it helps tell the formats apart.</Note>
-        <Small className="tabular-nums">CHECKED <time dateTime={CHECKED}>{CHECKED}</time></Small>
-      </footer>
     </main>
   );
 }

@@ -1,10 +1,11 @@
 "use client";
 
-// MENU → COLOPHON: the typeface's credit first (Knif Mono is licensed under A is for fonts' webfont EULA, which asks
+// MENU → COLOPHON: how the catalogue was compiled and when its links were checked, then the typeface's credit (Knif Mono is licensed under A is for fonts' webfont EULA, which asks
 // for it), then the design system, then lib/colophon.ts: ABOUT, PRIOR WORK and RESOURCES.
 
-import { Note, TextLink, TypeCredit, textLinkClass } from "@dblodorn/sound-ui";
+import { Note, Small, TextLink, TypeCredit, textLinkClass } from "@dblodorn/sound-ui";
 import { ABOUT, PRIOR_WORK, RESOURCES, type Link } from "@/lib/colophon";
+import { CHECKED } from "@/lib/resources";
 
 const ITEM = "grid gap-1 border-t border-dashed border-foreground py-2";
 const HEAD = "m-0 pt-3 text-small font-normal tracking-(--sound-tracking-label)";
@@ -27,6 +28,10 @@ function Links({ title, links }: { title: string; links: Link[] }) {
 export default function Colophon() {
   return (
     <ul className="m-0 grid list-none p-0">
+      <li className={ITEM}>
+        <Note>Compiled from web research. Counts come from the sources or their directory listings. G2 (.pch2) material is out of scope except where it helps tell the formats apart.</Note>
+        <Small className="tabular-nums">CHECKED <time dateTime={CHECKED}>{CHECKED}</time></Small>
+      </li>
       <li className={ITEM}>
         <TypeCredit className={textLinkClass} />
         <Note>Set in Knif Mono, licensed from the foundry A is for fonts.</Note>

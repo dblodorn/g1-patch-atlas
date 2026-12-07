@@ -37,8 +37,8 @@ Started from the sound design system's starter (`dblodorn/sound-design-system`, 
   Knif Mono, no radius, no shadows, no dark mode, text glyphs instead of icons. A control the package lacks goes into
   the package (with its story and tests) and is published, never built here.
 - **Nothing is hosted.** Every resource and archive file links to its home. Credit sources in the colophon.
-- **COLOPHON** (`components/Colophon.tsx`, `lib/colophon.ts`): the typeface's credit (`TypeCredit`), SOUND DESIGN
-  SYSTEM, then ABOUT, PRIOR WORK (every collection, tool and document the atlas draws on) and RESOURCES.
+- **COLOPHON** (`components/Colophon.tsx`, `lib/colophon.ts`): how the catalogue was compiled and the
+  `CHECKED` date, the typeface's credit (`TypeCredit`), SOUND DESIGN SYSTEM, then ABOUT, PRIOR WORK (every collection, tool and document the atlas draws on) and RESOURCES.
 - **Changelog**: every shipped feature, fix or enhancement adds one line to the top of `lib/changelog.ts`.
 - **SSR**: never touch `window`, `localStorage` or `document` at module top level or during render; read them in a
   mount effect.
