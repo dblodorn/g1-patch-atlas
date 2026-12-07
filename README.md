@@ -1,9 +1,13 @@
 # G1 Patch Atlas
 
-A catalogue of where to find Nord Modular G1 and Micro Modular patches, plus editors, `.pch` format docs and reading.
+A catalogue of where to find Nord Modular G1 and Micro Modular patches, plus editors, `.pch` format docs and reading, and
+`/nm-classic`, a searchable index of the Nord Modular Classic Archive that links every file back to electro-music.org.
 
-A single static page (`index.html`) with no build step. Resources live in the `R` array in the inline script. Each entry has a `cat` (one of `CATS`), a `status` (`live`, `beta`, `archive`, `dead` or `unchecked`), and optional `count`, `compat` and `note` fields.
+A Next.js app on the dmbk sound design system (`@dblodorn/sound-ui`, `@dblodorn/sound-tokens`). See `CLAUDE.md`.
 
-Styling follows the sigil-x-native sketch sheets. Space Mono comes from Google Fonts. The display face (PDU) is used only if it's installed locally, because it's a commercial font and isn't bundled.
+```bash
+pnpm install   # needs GITHUB_PACKAGES_TOKEN (read:packages) for @dblodorn/* from GitHub Packages
+pnpm dev
+```
 
 Deployed on Vercel. Pushes to `main` deploy to production.

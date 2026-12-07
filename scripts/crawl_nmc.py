@@ -1,6 +1,6 @@
 """Index the NM Classic archive's directory listings (names, sizes, dates only).
 
-Usage: python3 -I crawl_nmc.py OUT.json
+Usage: python3 -I scripts/crawl_nmc.py public/nm-classic/index.json
 """
 import html, json, re, sys, time, urllib.parse, urllib.request
 
