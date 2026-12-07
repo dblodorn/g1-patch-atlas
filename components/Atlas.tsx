@@ -4,8 +4,8 @@
 // category's channel ink (InkScope). The chosen category is kept in ?cat= and remembered on this device.
 
 import { useEffect, useState } from "react";
-import { Button, InkScope, Leader, Note, Small, Status, TextField } from "@dblodorn/sound-ui";
-import { CATEGORIES, RESOURCES, STATUS_KEY, matches, type CategoryId } from "@/lib/resources";
+import { Button, InkScope, Leader, Note, Small, TextField } from "@dblodorn/sound-ui";
+import { CATEGORIES, RESOURCES, matches, type CategoryId } from "@/lib/resources";
 import ResourceRow from "./ResourceRow";
 
 type Filter = CategoryId | "all";
@@ -42,7 +42,7 @@ export default function Atlas() {
 
   return (
     <div className="grid gap-8">
-      <div className="grid gap-3.5">
+      <div className="grid gap-3.5 border border-foreground bg-background p-3">
         <div className="grid max-w-[420px] gap-1">
           <Small id="q-label">SEARCH</Small>
           <TextField id="q" type="search" aria-labelledby="q-label" placeholder="FACTORY, VOCODER, SPEC…" autoComplete="off"
@@ -58,15 +58,12 @@ export default function Atlas() {
             </InkScope>
           ))}
         </div>
-        <ul aria-label="Status key" className="m-0 flex list-none flex-wrap gap-x-5 gap-y-1 p-0">
-          {STATUS_KEY.map(s => <li key={s.kind}><Status kind={s.kind} /> <Small className="opacity-60">{s.gloss}</Small></li>)}
-        </ul>
       </div>
 
       {sections.length ? sections.map(({ c, rows }) => (
         <InkScope key={c.id} ink={c.ink}>
-          <section aria-labelledby={`h-${c.id}`} className="grid border border-foreground px-3 pt-3">
-            <header className="flex items-baseline gap-2.5 pb-3">
+          <section aria-labelledby={`h-${c.id}`} className="grid border border-foreground bg-background px-3 pt-3">
+            <header className="flex items-baseline gap-2.5 border-b border-foreground pb-3">
               <Mark />
               <h2 id={`h-${c.id}`} className="m-0 text-label font-normal uppercase tracking-(--sound-tracking-label)">{c.name}</h2>
               <Leader className="hidden sm:block" />
@@ -76,7 +73,7 @@ export default function Atlas() {
           </section>
         </InkScope>
       )) : (
-        <Note className="border-t border-dashed border-foreground py-6">Nothing matches “{q.trim()}”. Clear the search or pick another category.</Note>
+        <Note className="border border-foreground bg-background p-3">Nothing matches “{q.trim()}”. Clear the search or pick another category.</Note>
       )}
     </div>
   );

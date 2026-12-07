@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import type { ReactNode } from "react";
+import PatchField from "@/components/PatchField";
 import "./globals.css";
 
 const description = "Where to find Nord Modular G1 and Micro Modular patches, editors, format docs and reading.";
@@ -28,7 +29,11 @@ export const viewport: Viewport = {
 export default function RootLayout({ children }: { children: ReactNode }) {
   return (
     <html lang="en">
-      <body>{children}</body>
+      <body>
+        <PatchField />
+        {/* Above the fixed background canvas, which would otherwise paint over unpositioned content */}
+        <div className="relative z-[1]">{children}</div>
+      </body>
     </html>
   );
 }

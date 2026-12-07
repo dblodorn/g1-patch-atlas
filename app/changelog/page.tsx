@@ -9,12 +9,12 @@ const SMALL = "text-[10px] tracking-[.08em]";
 
 export default function ChangelogPage() {
   return (
-    <main className="grid max-w-[560px] gap-3.5">
-      <header className="flex items-center justify-between gap-3">
+    <main className="grid max-w-[592px] gap-3.5 pt-5 gutter-x">
+      <header className="flex items-center justify-between gap-3 border border-foreground bg-background p-3">
         <h1 className="m-0 text-[11px] font-normal tracking-[.08em]">CHANGELOG</h1>
         <Link href="/" className={buttonVariants()}>BACK</Link>
       </header>
-      <ul className="m-0 grid list-none p-0">
+      <ul className="m-0 grid list-none border border-foreground bg-background px-3 pt-1 pb-1">
         {CHANGELOG.map((e, i) => (
           <li key={i} className="grid gap-0.5 border-t border-dashed border-foreground py-2">
             <span className={`flex items-center gap-3 ${SMALL}`}>

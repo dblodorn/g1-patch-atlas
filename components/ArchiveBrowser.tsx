@@ -10,7 +10,7 @@ import {
   PAGE, SOURCE, crumbs, dirFromHash, filesIn, href, isPatch, parseIndex, search, subfolders, type Archive, type ArchiveFile, type RawIndex,
 } from "@/lib/archive";
 
-const ROW = "grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-0.5 border-t border-dashed border-foreground py-2 sm:grid-cols-[minmax(0,1fr)_5rem_6.5rem]";
+const ROW = "grid grid-cols-[minmax(0,1fr)_auto] items-baseline gap-x-6 gap-y-0.5 border-t border-dashed border-foreground py-2 first:border-t-0 sm:grid-cols-[minmax(0,1fr)_5rem_6.5rem]";
 const NUM = "text-small tabular-nums text-right opacity-60";
 const UP = "cursor-pointer border-0 bg-transparent p-0 text-left text-inherit opacity-60 hover:opacity-100 focus-visible:opacity-100";
 const ext = (n: string) => n.match(/\.([a-z0-9]+)$/i)?.[1] ?? "";
@@ -64,7 +64,7 @@ export default function ArchiveBrowser() {
 
   return (
     <div className="grid gap-5">
-      <div className="flex flex-wrap items-end gap-x-8 gap-y-3">
+      <div className="flex flex-wrap items-end gap-x-8 gap-y-3 border border-foreground bg-background p-3">
         <div className="grid min-w-0 flex-[1_1_280px] gap-1 sm:max-w-[420px]">
           <Small id="q-label">SEARCH FILE AND FOLDER NAMES</Small>
           <TextField id="q" type="search" aria-labelledby="q-label" placeholder="VOCODER, BASS, PUNTER, LEAD2CARD…" autoComplete="off"
@@ -76,7 +76,7 @@ export default function ArchiveBrowser() {
         </Small>
       </div>
 
-      <div className="grid">
+      <div className="grid border border-foreground bg-background px-3 pt-3">
         <Breadcrumb id="path" label="Folder path" items={path} className="scroll-mt-4"
           end={<TextLink href={href(cwd)} external className="text-label">Open on electro-music ↗</TextLink>} />
         {failed ? (
@@ -115,7 +115,7 @@ export default function ArchiveBrowser() {
           </div>
         )}
       </div>
-      {archive && <Note className="opacity-60">Indexed {archive.indexed} from the archive’s own directory listings: names, sizes and dates only.</Note>}
+      {archive && <div className="border border-foreground bg-background p-3"><Note className="opacity-60">Indexed {archive.indexed} from the archive’s own directory listings: names, sizes and dates only.</Note></div>}
     </div>
   );
 }

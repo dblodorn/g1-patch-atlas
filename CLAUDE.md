@@ -26,7 +26,7 @@ Started from the sound design system's starter (`dblodorn/sound-design-system`, 
   category. `components/ResourceRow.tsx` draws a row.
 - `/nm-classic`: `components/ArchiveBrowser.tsx` fetches `public/nm-classic/index.json` (2.4 MB, never bundled).
   The folder and search logic is pure, in `lib/archive.ts`, tested in `lib/archive.test.ts`. The folder is in the
-  hash (`#/011_9_Factory_Presets/Micro/`). Keep the credits to Wout Blommers and electro-music at the top of the page.
+  hash (`#/011_9_Factory_Presets/Micro/`). The credits to Wout Blommers and electro-music (and the archive's copyright, zip and Roland Kuit notes) live in the colophon's PRIOR WORK entry, not on the page.
 - `scripts/crawl-nmc.ts` (`pnpm crawl`): re-indexes the archive into `public/nm-classic/index.json`, one request
   every 350 ms (names, sizes and dates only). `node scripts/crawl-nmc.ts OUT.json 12` lists the first 12 folders, a
   quick check that the listings still parse. Bump nothing else: the page reads the date from the index.
@@ -36,6 +36,15 @@ Started from the sound design system's starter (`dblodorn/sound-design-system`, 
 - **The look comes from the design system.** One ink on white (the category inks are the system's channel inks),
   Knif Mono, no radius, no shadows, no dark mode, text glyphs instead of icons. A control the package lacks goes into
   the package (with its story and tests) and is published, never built here.
+- **The background is artwork, not the system.** `components/PatchField.tsx` (mounted in `app/layout.tsx`, content
+  sits above it in a `relative z-[1]` wrapper) is a canvas after the Nord Modular G1 editor: its grey plaster ground
+  (`components/PatchGround.tsx`, a WebGL shader that moves slowly, still under reduced motion),
+  sparse blank bevelled modules, ports and red/blue/yellow patch cables that plug and unplug. Its editor palette and
+  bevels are deliberate exceptions to the rule above. Every copy block sits on a white ground with an ink border
+  (`border border-foreground bg-background`) so text never runs over the artwork.
+- **The icon is an homage.** The header's home link, `app/icon.png` and `app/apple-icon.png` are the Nord Modular
+  Editor's own application icon (32×32 `icl8` 128 from the 2002 OS X beta's resource file, scaled by whole
+  pixels; `public/nm-editor-icon*.png`), credited in the colophon. Another exception to text glyphs over icons.
 - **Nothing is hosted.** Every resource and archive file links to its home. Credit sources in the colophon.
 - **COLOPHON** (`components/Colophon.tsx`, `lib/colophon.ts`): how the catalogue was compiled and the
   `CHECKED` date, the typeface's credit (`TypeCredit`), SOUND DESIGN SYSTEM, then ABOUT, PRIOR WORK (every collection, tool and document the atlas draws on) and RESOURCES.

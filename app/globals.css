@@ -2,6 +2,11 @@
 @import "@dblodorn/sound-ui/styles.css"; /* the tokens (1-bit theme, no radius, no shadows, `touch:`) and the components */
 @import "@dblodorn/sound-tokens/fonts.css"; /* Knif Mono, licensed under A is for fonts' webfont EULA */
 
+@utility gutter-x {
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
 @layer base {
   * {
     @apply border-border;
@@ -10,11 +15,10 @@
   body {
     @apply bg-background font-sans text-foreground;
   }
-  /* page padding lives on html: Radix's scroll lock rewrites body padding while a select is open */
+  /* the side gutters are on each page's header and main (gutter-x), so the sticky header can run edge to edge.
+     The bottom padding lives on html: Radix's scroll lock rewrites body padding while a select is open */
   html {
-    padding-left: max(16px, env(safe-area-inset-left, 0px));
-    padding-right: max(16px, env(safe-area-inset-right, 0px));
-    padding-block: max(20px, env(safe-area-inset-top, 0px)) calc(20px + env(safe-area-inset-bottom, 0px));
+    padding-bottom: calc(20px + env(safe-area-inset-bottom, 0px));
     color-scheme: light;
   }
   body {

@@ -1,6 +1,7 @@
 "use client";
 
-// Both pages' header line: the path (each part but the last a link home), a leader, a link to the NM Classic
+// Both pages' header line, full width and stuck to the top (the page scrolls under its white ground): the Nord
+// Modular Editor's own application icon (an homage; credited in the colophon) linking home, the path (each part but the last a link home), a link to the NM Classic
 // index (inverted while you're on it), then MENU, which opens a sheet with ABOUT, the COLOPHON and a link to the
 // changelog.
 
@@ -8,7 +9,7 @@ import { useState } from "react";
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import {
-  Button, buttonVariants, Leader, Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger, Tabs, tabPanelProps, textLinkClass,
+  Button, buttonVariants, Sheet, SheetClose, SheetContent, SheetHeader, SheetTitle, SheetTrigger, Tabs, tabPanelProps, textLinkClass,
 } from "@dblodorn/sound-ui";
 import About from "./About";
 import Colophon from "./Colophon";
@@ -20,8 +21,14 @@ export default function Header({ path }: { path: { label: string; href?: string 
   const [tab, setTab] = useState<Tab>("about");
   const onIndex = usePathname() === "/nm-classic";
   return (
-    <header className="flex flex-wrap items-center gap-2.5">
-      <h1 className="m-0 text-label font-normal tracking-(--sound-tracking-label)">
+    <header className="sticky top-0 z-10 flex flex-wrap items-center gap-2.5 border-b border-foreground bg-background pt-[max(16px,env(safe-area-inset-top,0px))] pb-3.5 gutter-x">
+      <Link href="/" aria-label="G1 Patch Atlas home" className="-my-1.5 mr-2.5 shrink-0">
+        {/* 32×32 pixel art at 1× and 2×, never smoothed */}
+        {/* eslint-disable-next-line @next/next/no-img-element */}
+        <img src="/nm-editor-icon.png" srcSet="/nm-editor-icon.png 1x, /nm-editor-icon@2x.png 2x" width={32} height={32} alt=""
+          className="block [image-rendering:pixelated]" />
+      </Link>
+      <h1 className="m-0 text-body font-normal tracking-(--sound-tracking-label)">
         {path.map((p, i) => (
           <span key={p.label}>
             {i > 0 && " / "}
@@ -29,7 +36,7 @@ export default function Header({ path }: { path: { label: string; href?: string 
           </span>
         ))}
       </h1>
-      <Leader className="min-w-6" />
+      <span aria-hidden className="min-w-6 flex-1" />
       <Link href="/nm-classic" aria-current={onIndex ? "page" : undefined}
         className={buttonVariants({ className: onIndex ? "bg-foreground! text-background!" : undefined })}>NM CLASSIC INDEX</Link>
       <Sheet>

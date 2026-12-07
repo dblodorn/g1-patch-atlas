@@ -5,7 +5,7 @@
 
 import type { StatusKind } from "@dblodorn/sound-ui/server";
 
-export type CategoryId = "archives" | "factory" | "editors" | "format" | "reading" | "commercial";
+export type CategoryId = "archives" | "factory" | "editors" | "format" | "reading";
 export interface Category { id: CategoryId; name: string; blurb: string; ink: string }
 export interface Resource { cat: CategoryId; title: string; url: string; status: StatusKind; desc: string; count?: string; compat?: string; note?: string }
 
@@ -15,16 +15,6 @@ export const CATEGORIES: Category[] = [
   { id: "editors", name: "Editors & tools", blurb: "Software that talks to the synth", ink: "var(--sound-channel-3)" },
   { id: "format", name: "Format & manuals", blurb: "How .pch files work", ink: "var(--sound-channel-6)" },
   { id: "reading", name: "Learning & reading", blurb: "Workshops, threads, reviews", ink: "var(--sound-channel-8)" },
-  { id: "commercial", name: "Commercial", blurb: "Paid packs", ink: "var(--sound-channel-16)" },
-];
-
-// the status key, in the order the page shows it
-export const STATUS_KEY: { kind: StatusKind; gloss: string }[] = [
-  { kind: "live", gloss: "opened and browsed" },
-  { kind: "beta", gloss: "early software" },
-  { kind: "archive", gloss: "via archive.org" },
-  { kind: "dead", gloss: "link broken" },
-  { kind: "listed", gloss: "not yet opened" },
 ];
 
 export const CHECKED = "2026-10-23";
@@ -99,15 +89,7 @@ export const RESOURCES: Resource[] = [
     desc: "News coverage of the 2026 browser editor launch." },
   { cat: "reading", title: "Nord Modular (Wikipedia)", url: "https://en.wikipedia.org/wiki/Nord_Modular", status: "listed",
     desc: "Background and model history: NM, Rack, Micro, Keyboard and G2." },
-
-  { cat: "commercial", title: "Faxi pack by Ocean Swift Synthesis", url: "https://www.kvraudio.com/product/faxi-nord-modular-pack-abc-by-ocean-swift-synthesis", status: "live",
-    desc: "A paid G1/G2 patch pack listed on KVR.", note: "The vendor warns that a Micro may struggle with the heavier patches." },
 ];
-
-// the host and path of a URL, as shown under a title
-export function host(u: string): string {
-  try { const x = new URL(u); return x.host + x.pathname.replace(/\/$/, ""); } catch { return u; }
-}
 
 // a resource matches when the query appears in any of its words, its URL or its status
 export function matches(r: Resource, q: string): boolean {
