@@ -1,0 +1,5 @@
+# pnpm holds back packages published less than a day ago; the design system's own packages are exempt, so a release
+# can be adopted the day it's published (locally and on Vercel). Add each new pinned version here.
+minimumReleaseAgeExclude:
+  - '@dblodorn/sound-tokens@0.2.0'
+  - '@dblodorn/sound-ui@0.5.0'

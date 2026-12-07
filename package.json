@@ -1,0 +1,35 @@
+{
+  "name": "g1-patch-atlas",
+  "version": "0.1.0",
+  "private": true,
+  "type": "module",
+  "description": "Where to find Nord Modular G1 and Micro Modular patches, editors, format docs and reading. Built on the dmbk sound design system.",
+  "scripts": {
+    "dev": "next dev",
+    "build": "next build",
+    "start": "next start",
+    "typecheck": "tsc --noEmit",
+    "test": "node --test \"lib/*.test.ts\"",
+    "crawl": "node scripts/crawl-nmc.ts"
+  },
+  "dependencies": {
+    "@dblodorn/sound-tokens": "0.2.0",
+    "@dblodorn/sound-ui": "0.5.0",
+    "next": "^15.5.7",
+    "react": "^19.2.1",
+    "react-dom": "^19.2.1"
+  },
+  "devDependencies": {
+    "@tailwindcss/postcss": "4.3.3",
+    "@types/node": "^26.6.6",
+    "@types/react": "^19.3.0",
+    "@types/react-dom": "^19.3.0",
+    "postcss": "^8.5.32",
+    "tailwindcss": "4.3.3",
+    "typescript": "~5.9.3"
+  },
+  "engines": {
+    "node": ">=22.18"
+  },
+  "packageManager": "pnpm@12.16.1"
+}
