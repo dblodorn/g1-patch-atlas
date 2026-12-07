@@ -9,7 +9,8 @@
     "build": "next build",
     "start": "next start",
     "typecheck": "tsc --noEmit",
-    "test": "node --test \"lib/*.test.ts\""
+    "test": "node --test \"lib/*.test.ts\"",
+    "crawl": "node scripts/crawl-nmc.ts"
   },
   "dependencies": {
     "@dblodorn/sound-tokens": "0.2.0",

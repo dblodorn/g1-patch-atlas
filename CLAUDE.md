@@ -27,7 +27,9 @@ Started from the sound design system's starter (`dblodorn/sound-design-system`, 
 - `/nm-classic`: `components/ArchiveBrowser.tsx` fetches `public/nm-classic/index.json` (2.4 MB, never bundled).
   The folder and search logic is pure, in `lib/archive.ts`, tested in `lib/archive.test.ts`. The folder is in the
   hash (`#/011_9_Factory_Presets/Micro/`). Keep the credits to Wout Blommers and electro-music at the top of the page.
-- `scripts/crawl_nmc.py`: re-indexes the archive (names, sizes and dates only).
+- `scripts/crawl-nmc.ts` (`pnpm crawl`): re-indexes the archive into `public/nm-classic/index.json`, one request
+  every 350 ms (names, sizes and dates only). `node scripts/crawl-nmc.ts OUT.json 12` lists the first 12 folders, a
+  quick check that the listings still parse. Bump nothing else: the page reads the date from the index.
 
 ## Rules
 
@@ -49,4 +51,5 @@ pnpm dev        # http://localhost:3000
 pnpm build      # also type-checks
 pnpm typecheck
 pnpm test       # node --test lib/*.test.ts
+pnpm crawl      # re-index the NM Classic Archive (about 8 minutes)
 ```
