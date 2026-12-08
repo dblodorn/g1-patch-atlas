@@ -4,11 +4,13 @@ import PatchField from "@/components/PatchField";
 import "./globals.css";
 
 const description = "Where to find Nord Modular G1 and Micro Modular patches, editors, format docs and reading.";
-// Vercel sets the production host at build time; the share card needs an absolute URL
-const host = process.env.VERCEL_PROJECT_PRODUCTION_URL;
+// The share card needs an absolute URL: the site's own domain in production, the deployment's own on previews
+const SITE = "https://nord-modular.dmbk.io";
+const preview = process.env.VERCEL_ENV === "preview" && process.env.VERCEL_URL;
+const base = process.env.VERCEL_ENV === "production" ? SITE : preview ? `https://${preview}` : "http://localhost:3000";
 
 export const metadata: Metadata = {
-  metadataBase: new URL(host ? `https://${host}` : "http://localhost:3000"),
+  metadataBase: new URL(base),
   title: "G1 PATCH ATLAS",
   description,
   openGraph: {
