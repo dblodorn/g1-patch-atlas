@@ -52,7 +52,7 @@ const CABLE_EVERY = [2500, 6000] as const;
 const MODULE_EVERY = [2500, 6500] as const;
 
 /** Small seeded PRNG, so a layout is stable for a given size. */
-export function rng(seed: number) {
+function rng(seed: number) {
   return () => {
     seed = (seed + 0x6d2b79f5) | 0;
     let t = Math.imul(seed ^ (seed >>> 15), 1 | seed);
@@ -93,18 +93,30 @@ function drawPort(r: CanvasRenderingContext2D, p: Port) {
   }
 }
 
-/** A blank module a few units tall with ports on its rows (outputs down the right edge, inputs along the row). */
-export function makeModule(x: number, y: number, rand: () => number, dpr: number): Mod {
-  const units = 1 + Math.floor(rand() * 7);
+/** A module laid out by hand: its height in units and its ports by row (`dx` omitted: an output on the right edge). */
+export interface ModuleDesign { units: number; ports: { row: number; dx?: number; kind: Kind; out: boolean }[] }
+
+const rowY = (r: number) => r * UNIT + UNIT / 2 + 1;
+
+/**
+ * A blank module a few units tall with ports on its rows (outputs down the right edge, inputs along the row), or
+ * as `design` lays it out.
+ */
+export function makeModule(x: number, y: number, rand: () => number, dpr: number, design?: ModuleDesign): Mod {
+  const units = design ? design.units : 1 + Math.floor(rand() * 7);
   const w = MODULE_W, h = units * UNIT;
   const img = document.createElement("canvas");
   img.width = Math.round(w * dpr);
   img.height = Math.round(h * dpr);
   const mod: Mod = { x, y, w, h, img, ports: [], state: "live", t: 0, move: null };
-  for (let r = 0; r < units; r++) {
-    const dy = r * UNIT + UNIT / 2 + 1;
-    if (rand() < 0.35) mod.ports.push({ dx: w - 10, dy, kind: pick(rand), out: true, mod });
-    if (rand() < 0.4) mod.ports.push({ dx: 14 + Math.floor(rand() * ((w - 44) / 14)) * 14, dy, kind: pick(rand), out: false, mod });
+  if (design) {
+    for (const p of design.ports) mod.ports.push({ dx: p.dx ?? w - 10, dy: rowY(p.row), kind: p.kind, out: p.out, mod });
+  } else {
+    for (let r = 0; r < units; r++) {
+      const dy = rowY(r);
+      if (rand() < 0.35) mod.ports.push({ dx: w - 10, dy, kind: pick(rand), out: true, mod });
+      if (rand() < 0.4) mod.ports.push({ dx: 14 + Math.floor(rand() * ((w - 44) / 14)) * 14, dy, kind: pick(rand), out: false, mod });
+    }
   }
   const c = img.getContext("2d")!;
   c.setTransform(dpr, 0, 0, dpr, 0, 0);

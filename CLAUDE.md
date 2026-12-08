@@ -44,7 +44,7 @@ Started from the sound design system's starter (`dblodorn/sound-design-system`, 
   bevels are deliberate exceptions to the rule above. Every copy block sits on a white ground with an ink border
   (`border border-foreground bg-background`) so text never runs over the artwork.
 - **The share card** (`public/og-share.png`, 1200×630) is a still of the background: `components/ShareCard.tsx`
-  draws three patched modules on the ground at `/og-card` (404 on Vercel). To remake it, run `pnpm build && pnpm start`
+  draws three hand-placed, patched modules on the ground at `/og-card` (404 on Vercel). To remake it, run `pnpm build && pnpm start`
   and screenshot that page at 1200×630, e.g. headless Chrome with `--window-size=1200,630 --screenshot`.
 - **The icon is an homage.** The header's home link, `app/icon.png` and `app/apple-icon.png` are the Nord Modular
   Editor's own application icon (32×32 `icl8` 128 from the 2002 OS X beta's resource file, scaled by whole
