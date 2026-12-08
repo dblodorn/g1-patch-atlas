@@ -3,7 +3,7 @@ import ArchiveBrowser from "@/components/ArchiveBrowser";
 import Header from "@/components/Header";
 
 export const metadata: Metadata = {
-  title: "NM CLASSIC INDEX · G1 PATCH ATLAS",
+  title: "NM CLASSIC INDEX · Nord Modular G1 Patch Atlas",
   description: "A searchable index of the Nord Modular Classic Archive at electro-music.org, created by Wout Blommers. Every file links to its home on electro-music.org.",
 };
 

@@ -40,9 +40,12 @@ Started from the sound design system's starter (`dblodorn/sound-design-system`, 
 - **The background is artwork, not the system.** `components/PatchField.tsx` (mounted in `app/layout.tsx`, content
   sits above it in a `relative z-[1]` wrapper) is a canvas after the Nord Modular G1 editor: its grey plaster ground
   (`components/PatchGround.tsx`, a WebGL shader that moves slowly, still under reduced motion),
-  sparse blank bevelled modules, ports and red/blue/yellow patch cables that plug and unplug. Its editor palette and
+  sparse blank bevelled modules (no displays), ports and red/blue/yellow patch cables that plug and unplug. Its editor palette and
   bevels are deliberate exceptions to the rule above. Every copy block sits on a white ground with an ink border
   (`border border-foreground bg-background`) so text never runs over the artwork.
+- **The share card** (`public/og-share.png`, 1200×630) is a still of the background: `components/ShareCard.tsx`
+  draws two patched modules on the ground at `/og-card` (404 on Vercel). To remake it, run `pnpm build && pnpm start`
+  and screenshot that page at 1200×630, e.g. headless Chrome with `--window-size=1200,630 --screenshot`.
 - **The icon is an homage.** The header's home link, `app/icon.png` and `app/apple-icon.png` are the Nord Modular
   Editor's own application icon (32×32 `icl8` 128 from the 2002 OS X beta's resource file, scaled by whole
   pixels; `public/nm-editor-icon*.png`), credited in the colophon. Another exception to text glyphs over icons.
