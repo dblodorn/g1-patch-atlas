@@ -1,7 +1,8 @@
 # G1 PATCH ATLAS
 
 Where to find Nord Modular G1 and Micro Modular patches, editors, format docs and reading, plus `/nm-classic`, an index
-of the Nord Modular Classic Archive. Public repo `dblodorn/g1-patch-atlas`, Vercel project `g1-patch-atlas`; pushes to
+of the Nord Modular Classic Archive. Served at https://nord-modular.dmbk.io (an A record in DigitalOcean DNS for `dmbk.io`). Public repo
+`dblodorn/g1-patch-atlas`, Vercel project `g1-patch-atlas`; pushes to
 `main` deploy to production.
 
 Started from the sound design system's starter (`dblodorn/sound-design-system`, `templates/sound-app`).
