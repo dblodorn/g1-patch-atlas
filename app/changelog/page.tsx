@@ -3,7 +3,7 @@ import Link from "next/link";
 import { CHANGELOG } from "@/lib/changelog";
 import { Badge, buttonVariants } from "@dblodorn/sound-ui/server";
 
-export const metadata: Metadata = { title: "Changelog · G1 PATCH ATLAS" };
+export const metadata: Metadata = { title: "Changelog · Nord Modular G1 Patch Atlas" };
 
 const SMALL = "text-[10px] tracking-[.08em]";
 

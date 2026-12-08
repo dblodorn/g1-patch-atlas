@@ -5,6 +5,8 @@ export type ChangeKind = "FEATURE" | "ENHANCEMENT" | "FIX";
 export interface Change { date: string; type: ChangeKind; text: string }
 
 export const CHANGELOG: Change[] = [
+  { date: "2026-12-08", type: "ENHANCEMENT", text: "The background's modules are blank again: no teal displays." },
+  { date: "2026-12-08", type: "ENHANCEMENT", text: "A new share card, a still from the background, and a new title: Nord Modular G1 Patch Atlas." },
   { date: "2026-12-08", type: "FEATURE", text: "The atlas lives at nord-modular.dmbk.io, and its share card links there." },
   { date: "2026-12-07", type: "ENHANCEMENT", text: "Catalogue rows drop the small web address under each title; the title is the link." },
   { date: "2026-12-07", type: "ENHANCEMENT", text: "The background's grey stucco moves, slowly: its bumps re-form and the light on them swings a little." },
